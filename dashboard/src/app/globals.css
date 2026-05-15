@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-primary: #0b1220;
+  --bg-secondary: #151f33;
+  --bg-card: #1d2a3f;
+  --text-primary: #eef2f7;
+  --text-secondary: #a6b3c7;
+  --accent: #1f7a8c;
+  --accent-glow: rgba(31, 122, 140, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Glow effects */
+.glow-border {
+  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 20px rgba(31, 122, 140, 0.08);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Agent pulse */
+@keyframes agent-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(31, 122, 140, 0.28); }
+  50% { box-shadow: 0 0 42px rgba(31, 122, 140, 0.5), 0 0 84px rgba(31, 122, 140, 0.22); }
+}
+
+.agent-active {
+  animation: agent-pulse 2s ease-in-out infinite;
+}
+
+/* Code block styling */
+.code-block {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+/* Step animation */
+@keyframes step-in {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.step-enter {
+  animation: step-in 0.3s ease-out forwards;
+}

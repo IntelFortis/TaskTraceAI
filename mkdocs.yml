@@ -1,0 +1,30 @@
+﻿site_name: TaskTraceAI
+site_description: Local-first, auditable AI operator for desktop and browser
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+    accent: indigo
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+nav:
+  - Home: index.md
+  - Tutorial: tutorial.md
+  - Architecture: architecture.md
+  - Tools Reference: tools.md
+  - MCP Guide: mcp.md
+  - Providers: providers.md
+  - Integrations:
+      - Claude Desktop: integrations/claude-desktop.md
+  - Deploy: deployment.md
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true

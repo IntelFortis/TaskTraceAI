@@ -1,0 +1,51 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+site/
+.mypy_cache/
+.ruff_cache/
+.tox/
+coverage.xml
+
+# Environment
+.env
+.env.local
+.env.*
+
+# IDE
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Next.js
+dashboard/.next/
+dashboard/out/
+dashboard/node_modules/
+
+# Generated artifacts
+reports/
+demos/
+
+# Data
+data/
+*.db
+*.sqlite
+
+# Agent memory
+.tasktraceai/

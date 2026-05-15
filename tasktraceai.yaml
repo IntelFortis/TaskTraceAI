@@ -1,0 +1,38 @@
+# TaskTraceAI Configuration
+# Environment variables override these values (TASKTRACEAI_SECTION_KEY).
+
+agent:
+  model: deepseek-chat
+  max_steps: 50
+  temperature: 0.7
+  max_tokens: 4096
+  working_dir: .
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins:
+    - "*"
+
+llm:
+  provider: deepseek
+  providers:
+    openai:
+      api_key_env: OPENAI_API_KEY
+    anthropic:
+      api_key_env: ANTHROPIC_API_KEY
+    deepseek:
+      api_key_env: DEEPSEEK_API_KEY
+      base_url: https://api.deepseek.com/v1
+    groq:
+      api_key_env: GROQ_API_KEY
+      base_url: https://api.groq.com/openai/v1
+    ollama:
+      host_env: OLLAMA_HOST
+      default_host: http://localhost:11434
+
+security:
+  allowed_directories:
+    - "."
+  sandbox_shell: false
+  command_timeout: 120

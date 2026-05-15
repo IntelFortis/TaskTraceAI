@@ -1,0 +1,35 @@
+﻿name: Bug Report
+description: Report a bug in TaskTraceAI
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Describe the bug
+      description: What happened? What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands or code to reproduce
+      placeholder: |
+        1. Run `TaskTraceAI run "..."`
+        2. See error
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: TaskTraceAI version
+      placeholder: "0.2.0"
+  - type: input
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+  - type: input
+    attributes:
+      label: OS
+      placeholder: "Windows 11 / macOS 15 / Ubuntu 24.04"
+  - type: textarea
+    attributes:
+      label: Relevant log output
+      render: shell

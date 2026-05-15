@@ -1,0 +1,80 @@
+﻿version: "3.8"
+
+services:
+  tasktraceai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tasktraceai/tasktraceai:latest
+    ports:
+      - "${TASKTRACEAI_PORT:-8000}:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - TASKTRACEAI_SERVER_AUTH_ENABLED=${AUTH_ENABLED:-false}
+      - TASKTRACEAI_LOGGING_LEVEL=${LOG_LEVEL:-INFO}
+      - ENV=${ENV:-production}
+    volumes:
+      - tasktraceai_data:/home/tasktraceai/.tasktraceai
+      - ${CONFIG_PATH:-./tasktraceai.yaml}:/app/tasktraceai.yaml:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2"
+        reservations:
+          memory: 512M
+          cpus: "0.5"
+
+  # Optional: local Ollama for fully offline mode
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+          cpus: "4"
+    profiles:
+      - local
+      - full
+
+  # Prometheus metrics exporter (optional)
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    profiles:
+      - monitoring
+
+  # Grafana dashboards (optional)
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+    profiles:
+      - monitoring
+
+volumes:
+  tasktraceai_data:
+  ollama_data:
+  grafana_data:
